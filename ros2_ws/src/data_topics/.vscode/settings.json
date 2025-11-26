@@ -1,0 +1,14 @@
+{
+    "python.autoComplete.extraPaths": [
+        "/home/gabriel/ros2_ws/install/eye_blink_detector/lib/python3.12/site-packages",
+        "/home/gabriel/ros2_ws/install/car_controller/lib/python3.12/site-packages",
+        "/home/gabriel/pc_node/install/pc_node/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ],
+    "python.analysis.extraPaths": [
+        "/home/gabriel/ros2_ws/install/eye_blink_detector/lib/python3.12/site-packages",
+        "/home/gabriel/ros2_ws/install/car_controller/lib/python3.12/site-packages",
+        "/home/gabriel/pc_node/install/pc_node/lib/python3.12/site-packages",
+        "/opt/ros/jazzy/lib/python3.12/site-packages"
+    ]
+}
