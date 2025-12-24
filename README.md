@@ -20,7 +20,7 @@ The results will provide insights into the localization capabilities of differen
 ## Implementation Steps
 
 1. Use the existing sonoma raceway world.  
-2. Modify the car by adding an **IMU sensor** and a **Velodyne 3D LiDAR**.  
+2. Modify the Husky by adding an **IMU sensor** and a **Velodyne 3D LiDAR**.  
 3. Collect and process data using **DLIO**.  
 4. Evaluate results using **EVO**.  
 
@@ -46,7 +46,7 @@ The workflow proceeds as follows:
 1. **ROS–Gazebo Bridges**
    I use **three ros_gz bridges** to bring the simulated data into ROS 2:
 
-   * Car position
+   * Husky position
    * Sensor pointcloud
    * IMU readings
 
@@ -54,12 +54,12 @@ The workflow proceeds as follows:
 
    | Purpose           | Gazebo Topic        | ROS2 Topic               |
    | ----------------- | ------------------- | ------------------------ |
-   | Ground-truth pose | `/world/sonoma/pose/info` | `/position/info` |
-   | IMU      | `/world/sonoma/model/prius_hybrid/link/imu_link/sensor/imu_sensor/imu`     | `/imu_raw`             |
-   | LiDAR points               | `/world/sonoma/model/prius_hybrid/link/scan_omni/sensor/scan_omni/scan/points`              | `/points_raw`               |
+   | Ground-truth pose | `/world/challenge/pose/info` | `/position/info` |
+   | IMU      | `/model/imu`     | `/imu_raw`             |
+   | LiDAR points               | `/points_raw/points`              | `/points_raw`               |
 
 2. **Ground Truth Conversion Node**
-   A dedicated ROS 2 node reads the car’s position and converts it into a format compatible with **EVO**:
+   A dedicated ROS 2 node reads the husky’s position and converts it into a format compatible with **EVO**:
 
    ```
    /ground_truth/pose'
@@ -95,7 +95,7 @@ The workflow proceeds as follows:
 ### **Modified Toyota Prius Model (with custom LiDAR & IMU)**
 
 
-<img src="images/Modified_car.png" alt="Modified Car" width="400">
+<img src="images/husky.png" alt="Modified husky" width="400">
 
 ---
 
@@ -103,7 +103,7 @@ The workflow proceeds as follows:
 
 *Trajectory produced in real time by DLIO.*
 
-<img src="images/Rviz_path.png" alt="Rviz trajectory" width="50%">
+<img src="images/Trajectory_DLIO.png" alt="Rviz trajectory" width="50%">
 
 ---
 
@@ -111,19 +111,19 @@ The workflow proceeds as follows:
 
 | Metric     | Value            |
 | ---------- | ---------------- |
-| **max**    | 98.159371        |
-| **mean**   | 37.539319        |
-| **median** | 29.568898        |
-| **min**    | 2.173434         |
-| **rmse**   | 42.722240        |
-| **sse**    | 7,439,473.418657 |
-| **std**    | 20.395815        |
+| **max**    | 0.298765        |
+| **mean**   | 0.090040        |
+| **median** | 0.078773        |
+| **min**    | 0.012987         |
+| **rmse**   | 0.104791        |
+| **sse**    | 41.025414 |
+| **std**    | 0.053609        |
 
 ---
 
 ### **Ground Truth vs DLIO Estimated Trajectory**
 
-<img src="images/Compared_trajectory_final.png" alt="Compared trajectories" width="500">
+<img src="images/trajectories_DLIO_EVO.png" alt="Compared trajectories" width="500">
 
 
 ---
@@ -207,7 +207,7 @@ ros2 bag record -o dlio_eval \
 
 ---
 
-## **5 Drive the simulated car**
+## **5 Drive the simulated Husky**
 
 Use keyboard teleop or any other method to control the Prius inside Gazebo.
 

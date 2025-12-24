@@ -6,7 +6,7 @@ import os
 
 def generate_launch_description():
 
-    pkg_share = get_package_share_directory('data_topics')
+    pkg_share = get_package_share_directory('data_topics_set')
 
     yaml_path = os.path.join(pkg_share, 'launch', 'full.yaml')
 
@@ -14,14 +14,23 @@ def generate_launch_description():
 
     rviz_dir =  os.path.expanduser("~/dlio_ws/install/direct_lidar_inertial_odometry/share/direct_lidar_inertial_odometry/launch/dlio.rviz")
 
-    world_file = os.path.abspath(
-    os.path.join(pkg_share, "..", "..", "..", "..", "my_world", "1", "sonoma.sdf")
-)
+#     world_file = os.path.abspath(
+#     os.path.join(pkg_share, "..", "..", "..", "..", "my_world", "1", "sonoma.sdf")
+# )
+    
+#     world_file = os.path.abspath(
+#     os.path.join(pkg_share, "..", "..", "..", "..", "my_world", "Rubicon", "rubicon.sdf")
+# )
+
+    world_file = "/home/gabriel/Desktop/dlio-benchmark-ros2/ros2_ws/src/my_world/Rubicon/rubicon.sdf"
+    world_dir  = os.path.dirname(world_file)
 
     gazebo = ExecuteProcess(
-        cmd=["gz", "sim", world_file],
+        cmd=["gz", "sim", "-r", world_file],
+        cwd=world_dir,
         output="screen"
     )
+
 
     bridge = ExecuteProcess(
         cmd=[
@@ -32,8 +41,8 @@ def generate_launch_description():
     )
 
     convert_node = Node(
-        package="data_topics",
-        executable="data_topics_node",
+        package="data_topics_set",
+        executable="data_topics_set_node",
         output="screen"
     )
 

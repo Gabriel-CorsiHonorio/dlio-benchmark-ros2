@@ -16,6 +16,8 @@ class PoseBridgeNode(Node):
 
         self.publisher = self.create_publisher(PoseStamped, '/ground_truth/pose', 10)
 
+        
+
         self.index = 1 
 
     def pose_callback(self, msg: PoseArray):

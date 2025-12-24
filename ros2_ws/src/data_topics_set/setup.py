@@ -1,7 +1,7 @@
 from setuptools import find_packages, setup
 from glob import glob
 
-package_name = 'data_topics'
+package_name = 'data_topics_set'
 
 setup(
     name=package_name,
@@ -28,7 +28,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            'data_topics_node = data_topics.data_topics_node:main'
+            'data_topics_set_node = data_topics_set.data_topics_set_node:main'
         ],
     },
 )
